@@ -5,8 +5,9 @@
 PL/pgSQL permite organizar instrucciones en **bloques**. Estos pueden ejecutarse de forma puntual como **bloques anónimos** o formar parte de **procedimientos** y **funciones** almacenados en la base de datos.
 
 - Los **bloques anónimos** se ejecutan directamente, mientras que los procedimientos y las funciones se guardan con un nombre para poder llamarlos posteriormente.
-- Las **funciones** pueden utilizarse en expresiones o consultas SQL. Su resultado se declara normalmente mediante `RETURNS` y puede ser un valor escalar (`INTEGER`, `TEXT`, `DATE`, etc.), una fila, un conjunto de filas o `void` cuando no devuelven un valor útil. Si se usan parámetros de salida, `RETURNS` puede omitirse.
 - Los **procedimientos** se invocan con `CALL`. Pueden recibir parámetros de entrada y devolver valores mediante parámetros `OUT` o `INOUT`, pero no pueden utilizarse en expresiones ni consultas SQL.
+- Las **funciones** pueden utilizarse en expresiones o consultas SQL. Su resultado se declara normalmente mediante `RETURNS` y puede ser un valor escalar (`INTEGER`, `TEXT`, `DATE`, etc.), una fila, un conjunto de filas o `void` cuando no devuelven un valor útil. Si se usan parámetros de salida, `RETURNS` puede omitirse.
+
 
 PL/pgSQL también proporciona herramientas para:
 
