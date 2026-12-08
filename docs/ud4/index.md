@@ -6,14 +6,17 @@ En esta unidad se estudian las técnicas que permiten automatizar tareas habitua
 
 ## Índice de contenidos
 
-0. [Introducción a la automatización de tareas](00-introduccion.md)
-	* Tareas programadas y planificación.
-	* Scripts de administración.
-	* Copias de seguridad automatizadas.
-	* Mantenimiento periódico de bases de datos.
-	* Registro y control de ejecuciones.
-	* Gestión de errores y notificaciones.
-	* Automatización segura y documentada.
+1. [Automatización de tareas administrativas](01-automatizacion.md)
+2. [Guiones SQL](02-guiones-sql.md)
+3. [PL/pgSQL y fundamentos del lenguaje](03-plpgsql-fundamentos.md)
+4. [Bloques anónimos](04-bloques-anonimos.md)
+5. [Procedimientos](05-procedimientos.md)
+6. [Funciones](06-funciones.md)
+7. [Cursores](07-cursores.md)
+8. [Excepciones](08-excepciones.md)
+9. [Triggers](09-triggers.md)
+10. [Casos reales de automatización](10-casos-automatizacion.md)
+11. [Actividades](00-actividades.md)
 
 ## Contenidos
 
@@ -35,8 +38,6 @@ En esta unidad se estudian las técnicas que permiten automatizar tareas habitua
 
 Se valorará que las tareas automatizadas sean reproducibles, seguras, documentadas y capaces de informar de sus resultados.
 
-## Criterios de evaluación
-
 La unidad desarrolla el **RA4: Realiza tareas de monitorización del sistema gestor de bases de datos identificando parámetros y utilizando herramientas de seguimiento.**
 
 Se considera que la actividad se ha desarrollado de forma satisfactoria cuando se han cumplido los siguientes criterios:
@@ -54,4 +55,4 @@ Se considera que la actividad se ha desarrollado de forma satisfactoria cuando s
 
 ## Planificación
 
-La unidad se desarrolla en un tiempo estimado de 8 horas, distribuidas entre la gestión de usuarios y permisos, la administración de bases de datos, la creación y uso de vistas, y la revisión de los criterios de seguridad.
+La unidad se desarrolla en un tiempo estimado de 8 horas, dedicadas a los guiones, las herramientas de PL/pgSQL y su aplicación a la automatización de tareas.

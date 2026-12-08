@@ -35,9 +35,54 @@
   padding-bottom: 0.2rem;
 }
 
+.md-typeset .admonition.sintaxis-ud4 {
+  border-color: #00796b;
+}
+
+.md-typeset .sintaxis-ud4 pre > code {
+  font-size: 0.95em;
+}
+
+.md-typeset .tabla-sintaxis-rutinas .md-typeset__table {
+  display: block;
+}
+
+.md-typeset .tabla-sintaxis-rutinas table {
+  width: 100%;
+}
+
+.md-typeset .sintaxis-ud4 > .admonition-title {
+  background-color: rgba(0, 121, 107, 0.1);
+}
+
+.md-typeset .sintaxis-ud4 > .admonition-title::before {
+  background-color: #00796b;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .admonition.sintaxis-ud4 {
+  border-color: #80cbc4;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .sintaxis-ud4 > .admonition-title {
+  background-color: rgba(128, 203, 196, 0.1);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .sintaxis-ud4 > .admonition-title::before {
+  background-color: #80cbc4;
+}
+
 .md-typeset .language-sql :is(.c, .c1, .cm, .cs) {
   color: #626262;
   font-style: italic;
+}
+
+.md-typeset h2#declaracion-de-variables ~ :is(table, .md-typeset__scrollwrap):not(h2#declaracion-de-variables ~ h2 ~ *) th:first-child {
+  min-width: 7rem;
+}
+
+.md-typeset .metacomando-ud4 {
+  display: inline-block;
+  min-width: 8rem;
 }
 
 .md-typeset h2#conceder-y-retirar-privilegios + p + .admonition.quote table {
@@ -60,7 +105,7 @@
   width: 35%;
 }
 
-.md-typeset .language-sql .role-attribute {
+.md-typeset .language-sql :is(.role-attribute, .sql-keyword) {
   color: var(--md-code-hl-keyword-color);
 }
 

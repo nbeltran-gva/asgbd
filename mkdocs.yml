@@ -4,6 +4,7 @@ exclude_docs: |
   *copy*.md
   *copy 2.md
   -*.md
+
 site_description: Administración de Sistemas Gestores de Bases de Datos
 site_author: Noelia Beltrán - IES EL CAMINÀS
 
@@ -114,20 +115,19 @@ nav:
       - Anexo 2. PostgreSQL con Docker: ud3/08-anexo-postgresql-docker.md
       #- Prácticas de laboratorio: ud3/09-practicas-laboratorio.md
 
-# 2º evaluación
-
-  #- "UD4: Automatización":
-  #    - Inicio: ud4/index.md
-  #    - 0. Introducción: ud4/00-introduccion.md
-  #    - 1. PL/pgSQL y fundamentos: ud4/01-plpgsql-fundamentos.md
-  #    - 2. Procedimientos y funciones: ud4/02-procedimientos-funciones.md
-  #    - 3. Cursores y excepciones: ud4/03-cursores-excepciones.md
-  #    - 4. Triggers y aplicaciones: ud4/04-triggers-aplicaciones.md
-  #    - Actividades: ud4/00-actividades.md
-
-  # - "UD4: Automación":
-  #      - Inicio: ud4/index.md
-  #      - 0. Introducción: ud4/00-introduccion.md
+  - "UD4: Automatización de tareas":
+      - Inicio: ud4/index.md
+      - 1. Automatización de tareas administrativas: ud4/01-automatizacion.md
+      - 2. Guiones SQL: ud4/02-guiones-sql.md
+      - 3. PL/pgSQL: ud4/03-plpgsql-fundamentos.md
+      - 4. Bloques anónimos: ud4/04-bloques-anonimos.md
+      - 5. Procedimientos: ud4/05-procedimientos.md
+      - 6. Funciones: ud4/06-funciones.md
+      - 7. Cursores: ud4/07-cursores.md
+      - 8. Excepciones: ud4/08-excepciones.md
+      - 9. Triggers: ud4/09-triggers.md
+      - 10. Casos reales de automatización: ud4/10-casos-automatizacion.md
+      - Actividades: ud4/00-actividades.md
 
   #  - "UD5: Monitoreo":
   #      - Inicio: ud5/index.md

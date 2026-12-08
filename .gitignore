@@ -2,5 +2,4 @@
 __pycache__/
 .DS_Store
 site/
-pdfs/
-moodle/
+privado/
