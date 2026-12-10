@@ -30,15 +30,16 @@ Para ello, utilizarás `psql` y la herramienta gráfica `pgAdmin`.
 
 ## Contenidos
 
-1. [Control de acceso y organización lógica](01-control-acceso-organizacion.md)
-2. [Roles y membresías de roles](02-roles-membresias.md)
-3. [Gestión de bases de datos y objetos](03-basesdatos-objetos.md)
-4. [Privilegios sobre objetos](04-privilegios-objetos.md)
-5. [Copias de seguridad y restauración](05-copias-restauracion.md)
-6. [Administración gráfica con pgAdmin](06-pgadmin.md)
+- [Base de datos de prácticas Geo](09-base-datos-geo.md)
+- [Entorno PostgreSQL con Docker](08-anexo-postgresql-docker.md)
+- [1. Control de acceso y organización lógica](01-control-acceso-organizacion.md)
+- [2. Roles y membresías de roles](02-roles-membresias.md)
+- [3. Gestión de bases de datos y objetos](03-basesdatos-objetos.md)
+- [4. Privilegios sobre objetos](04-privilegios-objetos.md)
+- [5. Copias de seguridad y restauración](05-copias-restauracion.md)
+- [6. Administración gráfica con pgAdmin](06-pgadmin.md)
+- [7. Ejemplos del tema guiados](07-ejemplos_guiados.md)
 - [Actividades](00-actividades.md)
-- [Anexo 1: Ejemplos guiados del tema](07-ejemplos_guiados.md)
-- [Anexo 2: Servidor PostgreSQL con Docker](08-anexo-postgresql-docker.md)
 
 ---
 

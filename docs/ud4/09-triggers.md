@@ -126,4 +126,4 @@ Si deseamos utilizar el nuevo valor de una columna que se va a insertar o modifi
 
 ## Actividades relacionadas
 
-Realiza las actividades de los bloques [Triggers](00-actividades.md#triggers) y [Auditoría e integridad](00-actividades.md#auditoria-e-integridad).
+Realiza las actividades de los bloques [Triggers](00-actividades.md#triggers).

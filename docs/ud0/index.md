@@ -6,12 +6,12 @@ Esta unidad presenta los fundamentos del diseño y funcionamiento de los sistema
 
 ## Contenidos
 
-1. [Introducción: ¿Qué es un SGBD?](01-sgbd.md)
-2. [Arquitectura en niveles de las bases de datos](02-arquitectura-niveles.md)
-3. [Componentes de un SGBD](03-componentes-sgbd.md)
-4. [Modelos de explotación de las bases de datos](04-modelos-explotacion.md)
-5. [Tareas de un DBA](05-tareas-dba.md)
-6. [Actividades](00-actividades.md)
+- [1. ¿Qué es un SGBD?](01-sgbd.md)
+- [2. Arquitectura](02-arquitectura-niveles.md)
+- [3. Componentes](03-componentes-sgbd.md)
+- [4. Modelos de explotación](04-modelos-explotacion.md)
+- [5. Tareas del DBA](05-tareas-dba.md)
+- [Actividades](00-actividades.md)
 
 ---
 

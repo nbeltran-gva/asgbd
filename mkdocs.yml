@@ -2,8 +2,10 @@ site_name: ASGBD - PostgreSQL
 
 exclude_docs: |
   *copy*.md
+  *-sol.md
   *copy 2.md
   -*.md
+  ud4/00-actividades-repaso.md
 
 site_description: Administración de Sistemas Gestores de Bases de Datos
 site_author: Noelia Beltrán - IES EL CAMINÀS
@@ -104,19 +106,23 @@ nav:
       
   - "UD3: Control de acceso":
       - Inicio: ud3/index.md
+      - Base de datos de prácticas Geo: ud3/09-base-datos-geo.md
+      - Entorno PostgreSQL con Docker: ud3/08-anexo-postgresql-docker.md
       - 1. Control de acceso y organización lógica: ud3/01-control-acceso-organizacion.md
       - 2. Roles y membresías de roles: ud3/02-roles-membresias.md
       - 3. Gestión de bases de datos y objetos: ud3/03-basesdatos-objetos.md
       - 4. Privilegios sobre objetos: ud3/04-privilegios-objetos.md
       - 5. Copias de seguridad y restauración: ud3/05-copias-restauracion.md
       - 6. Administración gráfica con pgAdmin: ud3/06-pgadmin.md
+      - 7. Ejemplos del tema guiados: ud3/07-ejemplos_guiados.md      
       - Actividades: ud3/00-actividades.md
-      - Anexo 1. Ejemplos guiados: ud3/07-ejemplos_guiados.md
-      - Anexo 2. PostgreSQL con Docker: ud3/08-anexo-postgresql-docker.md
+      
       #- Prácticas de laboratorio: ud3/09-practicas-laboratorio.md
 
   - "UD4: Automatización de tareas":
       - Inicio: ud4/index.md
+      - Base de datos de prácticas Scott: ud4/12-base-datos-scott.md
+      - Entorno PostgreSQL con Docker: ud4/11-anexo-postgresql-docker.md
       - 1. Automatización de tareas administrativas: ud4/01-automatizacion.md
       - 2. Guiones SQL: ud4/02-guiones-sql.md
       - 3. PL/pgSQL: ud4/03-plpgsql-fundamentos.md
@@ -126,8 +132,9 @@ nav:
       - 7. Cursores: ud4/07-cursores.md
       - 8. Excepciones: ud4/08-excepciones.md
       - 9. Triggers: ud4/09-triggers.md
-      - 10. Casos reales de automatización: ud4/10-casos-automatizacion.md
+      - 10. Procesos de automatización: ud4/10-casos-automatizacion.md
       - Actividades: ud4/00-actividades.md
+      - "Anexo: sentencias DQL y DML": ud4/13-anexo-dql-dml.md
 
   #  - "UD5: Monitoreo":
   #      - Inicio: ud5/index.md

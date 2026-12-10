@@ -5,8 +5,8 @@
 PL/pgSQL permite organizar instrucciones en **bloques**. Estos pueden ejecutarse de forma puntual como **bloques anónimos** o formar parte de **procedimientos** y **funciones** almacenados en la base de datos.
 
 - Los **bloques anónimos** se ejecutan directamente, mientras que los procedimientos y las funciones se guardan con un nombre para poder llamarlos posteriormente.
-- Los **procedimientos** se invocan con `CALL`. Pueden recibir parámetros de entrada y devolver valores mediante parámetros `OUT` o `INOUT`, pero no pueden utilizarse en expresiones ni consultas SQL.
-- Las **funciones** pueden utilizarse en expresiones o consultas SQL. Su resultado se declara normalmente mediante `RETURNS` y puede ser un valor escalar (`INTEGER`, `TEXT`, `DATE`, etc.), una fila, un conjunto de filas o `void` cuando no devuelven un valor útil. Si se usan parámetros de salida, `RETURNS` puede omitirse.
+- Los **procedimientos** se invocan con `CALL` y pueden recibir parámetros, pero no pueden utilizarse en expresiones ni consultas SQL.
+- Las **funciones** pueden utilizarse en expresiones o consultas SQL. En esta unidad declaramos su resultado mediante `RETURNS`; puede ser un valor escalar (`INTEGER`, `TEXT`, `DATE`, etc.), una fila, un conjunto de filas o `void` cuando no devuelven un valor útil.
 
 
 PL/pgSQL también proporciona herramientas para:
@@ -302,6 +302,9 @@ Una condición que evalúa a `NULL` se trata como falsa al decidir qué rama eje
         sentencias1;
     ELSIF condicion2 THEN
         sentencias2;
+    ...
+    ELSIF condicionN THEN
+        sentenciasN;
     [ELSE
         otras_sentencias;]
     END IF;
@@ -322,6 +325,30 @@ Una condición que evalúa a `NULL` se trata como falsa al decidir qué rama eje
             RAISE NOTICE 'El número es negativo';
         ELSE
             RAISE NOTICE 'El número es cero';
+        END IF;
+    END;
+    $$;
+    ```
+
+??? example "Pruébalo: Las estaciones del año"
+
+    El bloque muestra la estación meteorológica correspondiente a un mes en el hemisferio norte. Cambia el valor de `mes` para probarlo.
+
+    ```sql
+    DO $$
+    DECLARE
+        mes INTEGER := 4;
+    BEGIN
+        IF mes IN (12, 1, 2) THEN
+            RAISE NOTICE 'Invierno';
+        ELSIF mes IN (3, 4, 5) THEN
+            RAISE NOTICE 'Primavera';
+        ELSIF mes IN (6, 7, 8) THEN
+            RAISE NOTICE 'Verano';
+        ELSIF mes IN (9, 10, 11) THEN
+            RAISE NOTICE 'Otoño';
+        ELSE
+            RAISE NOTICE 'El mes debe estar entre 1 y 12';
         END IF;
     END;
     $$;
@@ -356,6 +383,39 @@ Un bucle repite instrucciones. Según la estructura utilizada, puede terminar al
         LOOP
             RAISE NOTICE '%', v;
             EXIT WHEN v = 10;
+            v := v + 1;
+        END LOOP;
+    END;
+    $$;
+    ```
+
+**Bucle `WHILE`**
+
+`WHILE` comprueba la condición antes de cada iteración y repite las instrucciones mientras sea verdadera. 
+
+- Si es falsa o `NULL`, el bucle termina. 
+- La condición debe poder dejar de cumplirse para evitar un bucle infinito.
+
+!!! quote sintaxis-ud4 "Sintaxis básica"
+
+    ```sql
+    WHILE condicion 
+    LOOP
+        sentencias;
+    END LOOP;
+    ```
+
+??? example "Pruébalo: Contar con un bucle WHILE"
+
+    El bloque envía los números del 1 al 10. En cada iteración incrementa `v`; cuando llega a 11, la condición deja de cumplirse.
+
+    ```sql
+    DO $$
+    DECLARE
+        v INTEGER := 1;
+    BEGIN
+        WHILE v <= 10 LOOP
+            RAISE NOTICE '%', v;
             v := v + 1;
         END LOOP;
     END;
@@ -399,47 +459,4 @@ Un `FOR` con un intervalo entero recorre sus valores, incluidos ambos extremos.
     $$;
     ```
 
-**Bucle `WHILE`**
 
-`WHILE` comprueba la condición antes de cada iteración y repite las instrucciones mientras sea verdadera. 
-
-- Si es falsa o `NULL`, el bucle termina. 
-- La condición debe poder dejar de cumplirse para evitar un bucle infinito.
-
-!!! quote sintaxis-ud4 "Sintaxis básica"
-
-    ```sql
-    WHILE condicion 
-    LOOP
-        sentencias;
-    END LOOP;
-    ```
-
-??? example "Pruébalo: Contar con un bucle WHILE"
-
-    El bloque envía los números del 1 al 10. En cada iteración incrementa `v`; cuando llega a 11, la condición deja de cumplirse.
-
-    ```sql
-    DO $$
-    DECLARE
-        v INTEGER := 1;
-    BEGIN
-        WHILE v <= 10 LOOP
-            RAISE NOTICE '%', v;
-            v := v + 1;
-        END LOOP;
-    END;
-    $$;
-    ```
-
-**Tabla resumen de bucles**
-
-| Bucle | Uso habitual | Finalización |
-|---|---|---|
-| `LOOP` | Repetir instrucciones sin una condición inicial. | Mediante `EXIT` u otra instrucción que abandone el bucle. |
-| `FOR` con intervalo | Recorrer una serie de valores enteros. | Al completar el intervalo, o antes si se abandona el bucle. |
-| `WHILE` | Repetir mientras una condición sea verdadera. | Cuando la condición es falsa o `NULL`, o antes si se abandona el bucle. |
-
-## Actividades relacionadas
-
-Realiza las actividades del bloque [Bloques anónimos](00-actividades.md#bloques-anonimos).

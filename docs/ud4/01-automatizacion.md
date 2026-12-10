@@ -18,3 +18,5 @@ Las herramientas de PostgreSQL, como los guiones SQL, los bloques anónimos y la
 Antes de automatizar una tarea, conviene definir qué hará, con qué frecuencia se ejecutará y qué permisos necesita. También hay que comprobar sus resultados y registrar los errores.
 
 Prueba los guiones en un entorno de prácticas antes de aplicarlos a datos reales y revisa qué ocurre si se ejecutan más de una vez. No incluyas contraseñas en los guiones.
+
+Para los ejemplos de la unidad utilizaremos la [base de datos de prácticas Scott](12-base-datos-scott.md).

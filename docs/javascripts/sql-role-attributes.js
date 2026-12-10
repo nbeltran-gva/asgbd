@@ -6,11 +6,20 @@ document.querySelectorAll(".language-sql.highlight code").forEach((code) => {
     "BYPASSRLS", "NOBYPASSRLS", "CONNECTION", "LIMIT", "VALID", "UNTIL",
   ]);
   let state = "start";
+  const previousTokens = [];
 
   code.querySelectorAll("span").forEach((token) => {
     const text = token.textContent.trim();
     if (!text || token.classList.contains("w") ||
         [...token.classList].some((name) => name.startsWith("c"))) return;
+
+    if (token.classList.contains("n") && /^REVERSE$/i.test(text) &&
+        previousTokens.length === 3 && /^FOR$/i.test(previousTokens[0]) &&
+        /^IN$/i.test(previousTokens[2])) {
+      token.classList.add("sql-keyword");
+    }
+    previousTokens.push(text);
+    if (previousTokens.length > 3) previousTokens.shift();
 
     if (text === ";") {
       state = "start";

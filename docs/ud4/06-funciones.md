@@ -23,8 +23,6 @@ Esta sintaxis muestra una función básica que devuelve un único valor. Los par
 
 En esta forma básica de función PL/pgSQL, `RETURNS` declara el tipo del resultado y `RETURN` lo entrega. 
 
-Si la función declara parámetros `OUT` o `INOUT`, estos forman parte del resultado y puede omitirse `RETURNS`. Si hay varios parámetros de salida y se incluye la cláusula, el tipo de retorno debe ser `RECORD`.
-
 PostgreSQL también permite definir funciones que devuelven conjuntos de valores o filas con `RETURNS SETOF`, o conjuntos de filas con `RETURNS TABLE`.
 
 ## Crear una función
@@ -129,7 +127,7 @@ PostgreSQL también permite definir funciones que devuelven conjuntos de valores
 
 ## Eliminar una función
 
-En PostgreSQL, una función se identifica por su nombre y los tipos de sus argumentos de entrada (`IN`, `INOUT` o `VARIADIC`); los argumentos `OUT` no forman parte de esa identidad. Al eliminarla, indica los tipos de entrada para distinguirla de posibles funciones sobrecargadas con el mismo nombre.
+Para eliminar una función, indica su nombre y los tipos de sus parámetros para distinguirla de otras funciones con el mismo nombre.
 
 
 ??? example "Ejemplo: Eliminar la función de conversión"

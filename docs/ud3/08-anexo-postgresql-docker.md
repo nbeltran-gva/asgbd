@@ -1,12 +1,12 @@
-# Anexo: servidor PostgreSQL con Docker
+# Entorno de trabajo de la UD3: Servidor PostgreSQL con Docker Compose
 
 En este anexo prepararás un servidor PostgreSQL para realizar prácticas en tu ordenador sin instalar el servidor directamente. Docker ejecuta PostgreSQL en un **contenedor** y Docker Compose permite definir su configuración en un archivo.
 
-El ejemplo está pensado para un entorno local de aprendizaje, no para producción. Se inspira en la guía [Servidor PostgreSQL con Docker](https://asalvadorc.github.io/PostgreSQL/entorno_postgresql/).
-
 ## 1. Requisitos
 
-Instala y arranca [Docker Desktop](https://docs.docker.com/desktop/) en Windows o macOS. En Windows, utiliza contenedores Linux y sigue las indicaciones del instalador para configurar WSL 2. En Linux, instala [Docker Engine y el complemento Compose](https://docs.docker.com/engine/install/) siguiendo las instrucciones de tu distribución.
+Instala y arranca [Docker Desktop](https://docs.docker.com/desktop/) en Windows o macOS. 
+- En Windows, utiliza contenedores Linux y sigue las indicaciones del instalador para configurar WSL 2. 
+- En Linux, instala [Docker Engine y el complemento Compose](https://docs.docker.com/engine/install/) siguiendo las instrucciones de tu distribución.
 
 En una terminal, comprueba que Docker y Compose están disponibles:
 
@@ -20,22 +20,21 @@ El primer comando debe mostrar información de **Client** y **Server**. Si no pu
 ## 2. Despliegue de PostgreSQL con Docker Compose
 
 
-1. Crea una carpeta de trabajo denominada `asgbd-postgres-ud3`.
-2. Accede a dicha carpeta:
+1. Crea una carpeta de trabajo llamada `asgbd-postgres-ud3` y accede a ella:
 
 ```bash
 mkdir asgbd-postgres-ud3
 cd asgbd-postgres-ud3
 ```
-3. Descarga el archivo [`compose.yaml`](src/compose.yaml) en la carpeta `asgbd-postgres-ud3` que has creado. También puedes abrirlo y copiar su contenido en un archivo con ese nombre:
+2. Descarga el archivo [`compose.yaml`](src/compose.yaml) en la carpeta `asgbd-postgres-ud3` que has creado. También puedes abrirlo y copiar su contenido en un archivo con ese nombre:
 
 ??? exemple "Entender el archivo Compose"
 
     ```yaml
-    services:
+      services:
       postgres:
         image: postgres:17
-        container_name: asgbd-postgres
+        container_name: asgbd-postgres-ud3
 
         environment:
           POSTGRES_USER: postgres
@@ -70,7 +69,7 @@ cd asgbd-postgres-ud3
 
 Encontrarás más información en la documentación de la [imagen oficial de PostgreSQL](https://hub.docker.com/_/postgres).
 
-## 3. Arrancar y comprobar el servidor
+## 3. Arrancar y comprobar el servidor PostgreSQL
 
 Abre una terminal en la carpeta que contiene `compose.yaml` y ejecuta:
 
@@ -88,7 +87,7 @@ docker compose logs postgres
 
 El primer comando crea y arranca el servicio en segundo plano. En los registros, comprueba que PostgreSQL indica que está preparado para aceptar conexiones. La primera descarga de la imagen puede tardar unos minutos.
 
-## 4. Conectarse y realizar una prueba
+## 4. Conectarse al servidor PostgreSQL y realizar una prueba de conexión
 
 Desde la carpeta del proyecto, ejecuta el comando:
 
@@ -145,9 +144,9 @@ Para conectarte desde un **cliente instalado en el mismo ordenador**, utiliza es
 psql -h localhost -p 5433 -U postgres -d postgres
 ```
 
-### Conexión con pgAdmin
+### Conexión con pgAdmin 
 
-1. Instala [pgAdmin 4](https://www.pgadmin.org/download/) para tu sistema operativo y ábrelo. 
+1. Instala [pgAdmin 4](https://www.pgadmin.org/download/) o DBeaver para tu sistema operativo y ábrelo. 
 2. Comprueba antes con `docker compose ps` que el contenedor está en marcha.
 3. Abre pgAdmin:
     1. En el navegador de pgAdmin, haz clic derecho en **Servers** y selecciona **Register → Server**.
@@ -226,17 +225,42 @@ docker compose down
 
 ## 8. Uso con la UD3
 
-### ⚠️ Bases de datos y roles iniciales
+### Cómo cargar la base de datos Geo
 
-El servidor recién creado contiene **solo** la base administrativa `postgres`, pero **no incluye**:
+El servidor recién creado no incluye la base de datos `geo`, necesaria para los ejemplos guiados y las prácticas.
 
-- La base de datos `geo` (si la utilizas en las prácticas)
-- Sus tablas y objetos
-- Los roles de práctica definidos en los requisitos iniciales
+Sigue estos pasos:
 
-Para seguir los [ejemplos guiados](07-ejemplos_guiados.md), importa `dades_geo.sql` con los pasos anteriores o crea la base de datos y los objetos manualmente. El montaje de `scripts` comparte archivos, pero no los ejecuta automáticamente al arrancar PostgreSQL.
+1. Dentro de la carpeta `asgbd-postgres-ud3`, crea una subcarpeta `scripts`. 
+2. Descarga [`dades_geo.sql`](../ud2/src/dades_geo.sql) en la carpeta `scripts`.
+3. Inicia el servicio desde la carpeta del proyecto:
 
-### 🔧 Herramientas de línea de comandos
+    ```bash
+    docker compose up -d
+    ```
+
+4. Ejecuta el guion una sola vez, conectado inicialmente a `postgres`:
+
+    ```bash
+    docker compose exec -T postgres psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f /scripts/dades_geo.sql
+    ```
+
+    El guion crea el rol y la base de datos `geo`, por lo que no debes crearlos previamente.
+
+5. Comprueba las tablas y los datos:
+
+    ```bash
+    docker compose exec postgres psql -U postgres -d geo -c "\dt"
+    docker compose exec postgres psql -U postgres -d geo -c "SELECT COUNT(*) FROM poblacions;"
+    ```
+
+Deberías ver las tablas `comarques`, `instituts` y `poblacions`, y un número de poblaciones mayor que cero.
+
+!!! warning "Ejecución del guion"
+
+    El guion no está preparado para ejecutarse de nuevo sobre un entorno donde ya existan el rol o la base de datos `geo`. Si aparece un error, revisa su mensaje antes de continuar; `ON_ERROR_STOP` detiene la ejecución ante el primer error, pero no deshace los cambios anteriores. `docker compose down -v` elimina las bases de datos guardadas en el volumen.
+
+### Cómo ejecutar las herramientas en línea de comandos
 
 Los comandos `psql`, `createdb`, `pg_dump` y `pg_restore` pueden ejecutarse de dos formas:
 
@@ -262,29 +286,7 @@ Para comandos que participan en una tubería (`|`), como `pg_dump ... | psql ...
 docker compose exec -T postgres pg_dump -U postgres -d geo | docker compose exec -T postgres psql -U postgres -d geo_nueva
 ```
 
-### Importar `dades_geo.sql`
-
-Guarda el archivo [`dades_geo.sql`](../ud2/src/dades_geo.sql) en la carpeta `scripts`, junto a `compose.yaml`. Si aún no existe, crea esa carpeta. Compose la monta en `/scripts` dentro del contenedor. Desde la carpeta del proyecto, inicia o actualiza el servicio:
-
-```bash
-docker compose up -d
-```
-
-Importa el archivo conectado inicialmente a `postgres`; el script crea el rol y la base de datos `geo`:
-
-```bash
-docker compose exec -T postgres psql -U postgres -d postgres -f /scripts/dades_geo.sql
-```
-
-Comprueba que se han cargado las tablas:
-
-```bash
-docker compose exec postgres psql -U postgres -d geo -c "\dt"
-```
-
-Importa el archivo una sola vez por volumen. Si lo repites, PostgreSQL avisará de que algunos objetos ya existen. `docker compose down -v` elimina las bases de datos guardadas en el volumen.
-
-### Dónde guardar las copias
+### Dónde guardar las copias de seguridad `backups`
 
 La carpeta `backups` debe estar junto a `compose.yaml`. Créala antes de usarla:
 
@@ -294,7 +296,7 @@ mkdir backups
 
 Al ejecutar las herramientas dentro del servicio, utiliza rutas del contenedor bajo `/backups`.
 
-### Actividades con tablespaces en Docker
+### Dónde guardar los `tablespaces` en Docker
 
 El volumen `datos_tablespaces` guarda los tablespaces en `/tablespaces`. Antes de empezar, abre una shell como administrador del contenedor y prepara las carpetas:
 

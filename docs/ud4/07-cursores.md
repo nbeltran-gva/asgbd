@@ -2,6 +2,8 @@
 
 Un cursor es una variable que nos permite desplazarnos por las filas de una consulta de SQL. 
 
+Para repasar las consultas y las sentencias de modificación de datos, consulta el [anexo de sentencias DQL y DML](13-anexo-dql-dml.md).
+
 Existen dos tipos de cursores: 
 
 Los cursores explícitos deben declararse explícitamente en la sección de declaraciones. 

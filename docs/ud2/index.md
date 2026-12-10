@@ -6,12 +6,12 @@ Esta unidad se centra en configurar PostgreSQL después de su instalación, prep
 
 ## Contenidos
 
-1. [Configuración inicial del SGBD](01-configuracion-sgbd.md)
-2. [Configuración `postgresql.conf`](02-conf-postgresql.md)
-3. [Configuración `pg_hba.conf`](03-conf-pg_hba.md)
-4. [Configuración `pg_ident.conf`](04-conf-pg_ident.md)
-5. [Puesta en marcha y comprobación](05-puesta-en-marcha.md)
-6. [Actividad práctica: conexiones desde clientes a PostgreSQL](00-actividades.md)
+- [1. Configuración del SGBD](01-configuracion-sgbd.md)
+- [2. postgresql.conf](02-conf-postgresql.md)
+- [3. pg_hba.conf](03-conf-pg_hba.md)
+- [4. pg_ident.conf](04-conf-pg_ident.md)
+- [5. Puesta en marcha y comprobación](05-puesta-en-marcha.md)
+- [Actividades](00-actividades.md)
 
 ---
 
